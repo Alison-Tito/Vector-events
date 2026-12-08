@@ -1,0 +1,12 @@
+<IfModule mod_headers.c>
+	<FilesMatch "\.(html)$">
+		Header set Cache-Control "no-cache, must-revalidate"
+		Header set Pragma "no-cache"
+		Header set Expires "0"
+	</FilesMatch>
+</IfModule>
+
+<IfModule mod_rewrite.c>
+	RewriteEngine On
+	RewriteRule ^services\.html$ about.html#our-services [R=301,L,NE]
+</IfModule>

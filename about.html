@@ -1,0 +1,689 @@
+<!-- /*
+* edited by: Basha Mark (markbasha256@gnail.com)
+*professional web services
+
+<!doctype html>
+<html lang="en">
+
+<head>
+	<!-- Required meta tags seo-->
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+
+	<meta name="author" content="Untree.co">
+	<link rel="shortcut icon" href="favicon.png">
+
+	<meta name="description"
+		content="Vector Events is a professional event management company known for creating well-organized, creative, and memorable events." />
+	<meta name="keywords"
+		content="corporate events, team building uganda, event management, conference planning, vector events, corporate training, uganda events" />
+
+	<!-- Open Graph / Facebook -->
+	<meta property="og:type" content="website" />
+	<meta property="og:url" content="https://vectorevents.ug/" />
+	<meta property="og:title" content="About - Vector Events — Professional Corporate Events in Uganda" />
+	<meta property="og:description"
+		content="Vector Events delivers well-structured, engaging, and results-driven corporate experiences in Uganda." />
+	<meta property="og:image" content="images/vectorevents.jpg" />
+
+	<!-- Twitter -->
+	<meta property="twitter:card" content="summary_large_image" />
+	<meta property="twitter:url" content="https://vectorevents.ug/" />
+	<meta property="twitter:title" content="About - Vector Events — Professional Corporate Events in Uganda" />
+	<meta property="twitter:description"
+		content="Vector Events delivers well-structured, engaging, and results-driven corporate experiences in Uganda." />
+	<meta property="twitter:image" content="images/vectorevents.jpg" />
+
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Brygada+1918:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+	<link rel="stylesheet" href="fonts/icomoon/style.css">
+	<link rel="stylesheet" href="fonts/flaticon/font/flaticon.css">
+
+	<link rel="stylesheet" href="css/tiny-slider.css">
+	<link rel="stylesheet" href="css/aos.css">
+	<link rel="stylesheet" href="css/flatpickr.min.css">
+	<link rel="stylesheet" href="css/glightbox.min.css">
+	<link rel="stylesheet" href="css/style.css?v=20260630-1">
+	<link rel="stylesheet" href="css/custom-gallery.css">
+
+	<style>
+		.svc-eyebrow {
+			display: inline-block;
+			margin-bottom: 1rem;
+			color: #f17945;
+			font-size: .75rem;
+			font-weight: 700;
+			letter-spacing: .24em;
+			text-transform: uppercase;
+		}
+
+		.svc-display {
+			margin: 0;
+			color: #343661;
+			font-family: "Brygada 1918", Georgia, serif;
+			font-weight: 700;
+			letter-spacing: -.04em;
+			line-height: 1.04;
+		}
+
+		.svc-lead {
+			max-width: 48ch;
+			color: #5b5d72;
+			font-size: 1.02rem;
+		}
+
+		.svc-approach {
+			border-top: 1px solid rgba(52, 54, 97, .14);
+		}
+
+		.svc-verb {
+			padding: 1.7rem 0 .35rem;
+			border-top: 1px solid rgba(52, 54, 97, .14);
+		}
+
+		.svc-verb h3 {
+			margin: 0 0 .55rem;
+			color: #343661;
+			font-family: "Brygada 1918", Georgia, serif;
+			font-size: 1.35rem;
+			font-weight: 700;
+		}
+
+		.svc-verb h3::before {
+			content: "";
+			display: block;
+			width: 8px;
+			height: 8px;
+			margin-bottom: .9rem;
+			border-radius: 50%;
+			background: #f17945;
+			box-shadow:
+				12px 4px 0 -1px rgba(241, 121, 69, .6),
+				4px 13px 0 -2px rgba(98, 52, 142, .45);
+		}
+
+		.svc-verb p {
+			margin: 0;
+			color: #6c6e82;
+			font-size: .92rem;
+		}
+
+		.svc-goal {
+			background-color: #62348e;
+			color: #fff;
+		}
+
+		.svc-goal .svc-eyebrow {
+			color: #c9b3e2;
+			font-size: .95rem;
+			letter-spacing: .18em;
+		}
+
+		.svc-statement {
+			margin: 0;
+			font-family: "Brygada 1918", Georgia, serif;
+			font-size: clamp(1.45rem, 3vw, 2.35rem);
+			font-weight: 600;
+			letter-spacing: -.025em;
+			line-height: 1.16;
+		}
+
+		.svc-statement em {
+			color: #f6c177;
+			font-style: italic;
+		}
+
+		.svc-services {
+			display: grid;
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+			gap: 1rem;
+		}
+
+		.svc-service-card {
+			border: 1px solid rgba(52, 54, 97, .12);
+			border-radius: 18px;
+			background: #fff;
+			box-shadow: 0 18px 42px rgba(20, 14, 33, .055);
+			overflow: hidden;
+			scroll-margin-top: 110px;
+			transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+		}
+
+		.svc-service-card.is-highlighted {
+			border-color: rgba(241, 121, 69, .75);
+			box-shadow: 0 0 0 4px rgba(241, 121, 69, .16), 0 22px 52px rgba(20, 14, 33, .12);
+			transform: translateY(-3px);
+		}
+
+		.svc-service-head {
+			padding: 1.25rem 1.3rem 0;
+		}
+
+		.svc-service-head::after {
+			display: none;
+		}
+
+		.svc-service-card h3 {
+			display: inline;
+			margin: 0;
+			color: #343661;
+			background-image: linear-gradient(rgba(241, 121, 69, .8), rgba(241, 121, 69, .8));
+			background-position: 0 100%;
+			background-repeat: no-repeat;
+			background-size: 100% 2px;
+			font-family: "Inter", sans-serif;
+			font-size: clamp(1.2rem, 2vw, 1.55rem);
+			font-weight: 700;
+			line-height: 1.08;
+			padding-bottom: .18rem;
+		}
+
+		.svc-service-body {
+			padding: 1rem 1.3rem 1.35rem;
+		}
+
+		.svc-body-intro {
+			margin-bottom: 1rem;
+			color: #5b5d72;
+			font-size: .93rem;
+		}
+
+		.svc-grid {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			column-gap: 1.25rem;
+			margin: 0;
+		}
+
+		.svc-grid li {
+			display: flex;
+			align-items: center;
+			gap: .55rem;
+			padding: .52rem 0;
+			border-top: 1px solid rgba(52, 54, 97, .08);
+			color: #3c3e57;
+			font-size: .9rem;
+		}
+
+		.svc-grid li::before {
+			content: "";
+			width: 5px;
+			height: 5px;
+			flex: 0 0 auto;
+			border-radius: 50%;
+			background: #f17945;
+		}
+
+		@media (max-width: 991.98px) {
+			.svc-services {
+				grid-template-columns: 1fr;
+			}
+		}
+
+		@media (max-width: 575.98px) {
+			.svc-service-head {
+				padding: 1rem 1.05rem 0;
+			}
+
+			.svc-service-body {
+				padding: 1rem 1.05rem 1.2rem;
+			}
+
+			.svc-grid {
+				grid-template-columns: 1fr;
+			}
+		}
+	</style>
+
+
+	<title>About - Vector Events &mdash; Professional Corporate Events in Uganda</title>
+</head>
+
+<body>
+
+	<div class="site-mobile-menu site-navbar-target">
+		<div class="site-mobile-menu-header">
+			<div class="site-mobile-menu-close">
+				<span class="icofont-close js-menu-toggle"></span>
+			</div>
+		</div>
+		<div class="site-mobile-menu-body"></div>
+	</div>
+
+	<nav class="site-nav">
+		<div class="container">
+
+			<div class="site-navigation">
+				<div class="row">
+					<div class="col-6 col-lg-3">
+						<a href="index.html" class="logo m-0 float-start">
+							<img src="images/vector-events-uganda-logo.png" alt="Vector Events"
+								style="height: 50px; width: auto;">
+						</a>
+					</div>
+					<div class="col-lg-6 d-none d-lg-inline-block text-center nav-center-wrap">
+						<ul class="js-clone-nav  text-center site-menu p-0 m-0">
+							<li><a href="index.html#home">Home</a></li>
+							<li class="active"><a href="about.html">About us</a></li>
+							<li class="has-dropdown">
+								<a href="about.html#our-services">Our services</a>
+								<ul class="sub-menu">
+									<li><a href="about.html#event-management">Event Management</a></li>
+									<li><a href="about.html#event-production">Event Production</a></li>
+									<li><a href="about.html#engagement">Engagement &amp; Entertainment</a></li>
+								</ul>
+							</li>
+							<li><a href="https://theteambuildingcompanyuganda.com/" target="_blank" rel="noopener noreferrer">Team Building</a></li>
+							<li><a href="portfolio.html">Portfolio</a></li>
+						</ul>
+					</div>
+					<div class="col-6 col-lg-3 text-lg-end">
+						<ul class="js-clone-nav d-none d-lg-inline-block text-end site-menu ">
+							<li class="cta-button"><a href="contact.html">Contact Us</a></li>
+						</ul>
+
+						<a href="#"
+							class="burger ms-auto float-end site-menu-toggle js-menu-toggle d-inline-block d-lg-none light"
+							data-toggle="collapse" data-target="#main-navbar">
+							<span></span>
+						</a>
+					</div>
+				</div>
+			</div>
+
+		</div>
+	</nav>
+
+
+
+	<div class="hero overlay">
+		<div class="img-bg rellax" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
+			<img src="images/vectorevents uganda (7).webp" alt="Image" class="img-fluid"
+				style="object-fit: cover; width: 100%; height: 100%;">
+			<div
+				style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(2px);">
+			</div>
+		</div>
+		<div class="container">
+			<div class="row align-items-center justify-content-center">
+				<div class="col-lg-8 mx-auto text-center">
+					<h1 class="heading" data-aos="fade-up">About Vector Events</h1>
+					<p data-aos="fade-up" class="mb-5">Creating well-organized, creative, and memorable events.</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="section section-2">
+		<div class="container">
+			<div class="row align-items-center justify-content-between">
+				<div class="col-lg-6 order-lg-2 mb-5 mb-lg-0">
+					<div class="image-stack mb-5 mb-lg-0">
+						<div class="image-stack__item image-stack__item--bottom" data-aos="fade-up">
+							<img src="images/img_v_1.jpg" alt="Image" class="img-fluid rellax ">
+						</div>
+						<div class="image-stack__item image-stack__item--top" data-aos="fade-up" data-aos-delay="100"
+							data-rellax-percentage="0.5">
+							<img src="images/img_v_2.jpg" alt="Image" class="img-fluid">
+						</div>
+					</div>
+
+				</div>
+				<div class="col-lg-5 order-lg-1">
+
+					<div>
+						<h2 class="heading mb-3" data-aos="fade-up" data-aos-delay="100">About Vector Events</h2>
+
+						<p data-aos="fade-up" data-aos-delay="200">Vector Events is a professional event management
+							company known for creating well-organized, creative, and memorable events. With experience
+							working with corporates, NGOs, government institutions, and private clients, we deliver
+							events that are impactful and tailored to our clients’ goals.</p>
+
+						<p data-aos="fade-up" data-aos-delay="300">From planning to execution, we handle every detail
+							with professionalism and clear coordination to ensure each event is a success.</p>
+
+						<div class="row mt-4">
+							<div class="col-12" data-aos="fade-up" data-aos-delay="400">
+								<h3 class="h4">Why Choose Vector Events</h3>
+								<ul class="list-unstyled custom-list">
+									<li><span class="icon-check me-2 text-primary"></span>Experienced and skilled event management team</li>
+									<li><span class="icon-check me-2 text-primary"></span>Strong network of reliable vendors and technical partners</li>
+									<li><span class="icon-check me-2 text-primary"></span>Customized solutions for every client</li>
+									<li><span class="icon-check me-2 text-primary"></span>Attention to detail and smooth coordination</li>
+									<li><span class="icon-check me-2 text-primary"></span>Consistent quality and client satisfaction</li>
+								</ul>
+							</div>
+						</div>
+					</div>
+				</div>
+
+			</div>
+
+		</div>
+	</div>
+
+	<div class="section service-section-1 bg-light">
+		<div class="container">
+			<div class="row mb-5 justify-content-center text-center">
+				<div class="col-lg-8">
+					<div class="heading-content" data-aos="fade-up">
+						<h2>What We Do</h2>
+						<p class="lead text-muted">We specialize in planning and managing a wide range of corporate and social events.</p>
+					</div>
+				</div>
+			</div>
+			<div class="row">
+				<div class="col-6 col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="100">
+					<div class="service-card h-100 p-4 bg-white rounded shadow-sm">
+						<div class="icon-wrapper mb-4 text-primary">
+							<span class="fa-solid fa-users service-icon"></span>
+						</div>
+						<h3>Corporate Conferences & Meetings</h3>
+					</div>
+				</div>
+				<div class="col-6 col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
+					<div class="service-card h-100 p-4 bg-white rounded shadow-sm">
+						<div class="icon-wrapper mb-4 text-primary">
+							<span class="fa-solid fa-people-group service-icon"></span>
+						</div>
+						<h3>Team Building & Staff Engagement</h3>
+					</div>
+				</div>
+				<div class="col-6 col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="300">
+					<div class="service-card h-100 p-4 bg-white rounded shadow-sm">
+						<div class="icon-wrapper mb-4 text-primary">
+							<span class="fa-solid fa-rocket service-icon"></span>
+						</div>
+						<h3>Product Launches & Brand Activations</h3>
+					</div>
+				</div>
+				<div class="col-6 col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="400">
+					<div class="service-card h-100 p-4 bg-white rounded shadow-sm">
+						<div class="icon-wrapper mb-4 text-primary">
+							<span class="fa-solid fa-chalkboard-user service-icon"></span>
+						</div>
+						<h3>Workshops, Trainings & Symposiums</h3>
+					</div>
+				</div>
+				<div class="col-6 col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="500">
+					<div class="service-card h-100 p-4 bg-white rounded shadow-sm">
+						<div class="icon-wrapper mb-4 text-primary">
+							<span class="fa-solid fa-store service-icon"></span>
+						</div>
+						<h3>Exhibitions & Trade Shows</h3>
+					</div>
+				</div>
+				<div class="col-6 col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="600">
+					<div class="service-card h-100 p-4 bg-white rounded shadow-sm">
+						<div class="icon-wrapper mb-4 text-primary">
+							<span class="fa-solid fa-champagne-glasses service-icon"></span>
+						</div>
+						<h3>Corporate Dinners & Award Nights</h3>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="section svc-goal">
+		<div class="container">
+			<div class="row">
+				<div class="col-lg-2" data-aos="fade-up">
+					<span class="svc-eyebrow">The goal</span>
+				</div>
+				<div class="col-lg-9 offset-lg-1" data-aos="fade-up" data-aos-delay="100">
+					<p class="svc-statement">To become East Africa's leading experience company, designing, producing,
+						and managing events that bring people together through <em>meaningful, interactive, and memorable
+							experiences.</em></p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="section" id="our-services">
+		<div class="container">
+			<div class="row align-items-end mb-4">
+				<div class="col-lg-7" data-aos="fade-up">
+					<span class="svc-eyebrow">Our services</span>
+					<h2 class="svc-display" style="font-size: clamp(1.9rem, 3.6vw, 2.9rem);">Experience-driven event
+						management &amp; production.</h2>
+				</div>
+				<div class="col-lg-4 offset-lg-1" data-aos="fade-up" data-aos-delay="100">
+					<p class="svc-lead mb-0">A single team across strategy, logistics, and technical delivery, shaping
+						each idea into a precise, memorable guest experience.</p>
+				</div>
+			</div>
+
+			<div class="row svc-approach mt-4">
+				<div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+					<div class="svc-verb">
+						<h3>Design</h3>
+						<p>We shape the event concept and journey.</p>
+					</div>
+				</div>
+				<div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+					<div class="svc-verb">
+						<h3>Manage</h3>
+						<p>We coordinate every moving part.</p>
+					</div>
+				</div>
+				<div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+					<div class="svc-verb">
+						<h3>Produce</h3>
+						<p>We deliver the technical and logistical build.</p>
+					</div>
+				</div>
+				<div class="col-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+					<div class="svc-verb">
+						<h3>Engage</h3>
+						<p>We create interactive moments that connect people.</p>
+					</div>
+				</div>
+			</div>
+
+			<div class="svc-services mt-5" id="capabilities" data-aos="fade-up" data-aos-delay="100">
+				<div class="svc-service-card" id="event-management">
+					<div class="svc-service-head">
+						<h3>Event Management</h3>
+					</div>
+					<div class="svc-service-body">
+						<p class="svc-body-intro">End-to-end coordination from concept and budget through guest
+							experience and close-out.</p>
+						<ul class="list-unstyled svc-grid">
+							<li>Conference Management</li>
+							<li>Award Ceremonies</li>
+							<li>Exhibitions</li>
+							<li>Roadshows</li>
+							<li>Fundraising Events</li>
+							<li>Venue Sourcing</li>
+							<li>Budget Management</li>
+							<li>Supplier Coordination</li>
+							<li>Registration Management</li>
+							<li>Event Branding</li>
+							<li>Guest Management</li>
+							<li>Project Management</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="svc-service-card" id="event-production">
+					<div class="svc-service-head">
+						<h3>Event Production</h3>
+					</div>
+					<div class="svc-service-body">
+						<p class="svc-body-intro">Technical and structural delivery built for scale, reliability, and
+							a polished room experience.</p>
+						<ul class="list-unstyled svc-grid">
+							<li>Stage, Sound &amp; Light Design</li>
+							<li>Event Structure Setup</li>
+							<li>Event Flooring</li>
+							<li>Power Distribution</li>
+							<li>Lighting</li>
+							<li>Sound</li>
+							<li>LED Screens</li>
+							<li>Furniture Hire</li>
+							<li>Tent Solutions</li>
+							<li>Technical Production</li>
+							<li>Signage</li>
+							<li>Printing</li>
+							<li>Installation</li>
+						</ul>
+					</div>
+				</div>
+
+				<div class="svc-service-card" id="engagement">
+					<div class="svc-service-head">
+						<h3>Engagement &amp; Entertainment</h3>
+					</div>
+					<div class="svc-service-body">
+						<p class="svc-body-intro">Interactive experiences that energize teams, connect audiences, and
+							activate brands.</p>
+						<ul class="list-unstyled svc-grid">
+							<li>Corporate Team Building</li>
+							<li>Conference Energizers</li>
+							<li>Corporate Fun Days</li>
+							<li>Wedding Entertainment</li>
+							<li>Photo &amp; Video (Photobooths)</li>
+							<li>Wedding Lawn Games</li>
+							<li>Brand Activations</li>
+							<li>Interactive Games</li>
+							<li>Prizes &amp; Giveaways</li>
+							<li>Consumer Engagement</li>
+						</ul>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="section">
+		<div class="container">
+			<div class="row justify-content-center mb-5">
+				<div class="col-lg-8 text-center" data-aos="fade-up">
+					<h2 class="heading">Let’s Create Your Next Successful Event</h2>
+					<p class="mb-5">Every event we manage adds to our growing portfolio of success stories. Let us help you plan an event that stands out and leaves a lasting impression.</p>
+					<p data-aos="fade-up" data-aos-delay="100">
+						<a href="contact.html" class="btn btn-primary">Contact Us Today</a>
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
+	<div class="site-footer">
+		<div class="container">
+
+			<div class="row">
+				<div class="col-lg-4">
+					<div class="widget">
+						<h3>About Vector Events<span class="text-primary">.</span> </h3>
+						<p>Vector Events is a professional events company based in Uganda, delivering well structured, engaging, and results driven corporate experiences.</p>
+					</div> <!-- /.widget -->
+					<div class="widget">
+						<h3>Connect</h3>
+						<ul class="list-unstyled social">
+							<li><a href="https://www.facebook.com/photoboothuganda"><span class="icon-facebook"></span></a></li>
+							<li><a href="https://www.linkedin.com/company/vectorevents/"><span class="icon-linkedin"></span></a></li>
+							<li><a href="https://www.instagram.com/vectoreventsug/"><span class="icon-instagram"></span></a></li>
+							<li><a href="https://www.youtube.com/@vectoreventsug9138/videos"><span class="icon-youtube"></span></a></li>
+						</ul>
+					</div> <!-- /.widget -->
+				</div> <!-- /.col-lg-3 -->
+
+				<div class="col-lg-2 ml-auto">
+					<div class="widget">
+						<h3>Navigation</h3>
+						<ul class="list-unstyled float-left links">
+							<li><a href="index.html#home">Home</a></li>
+							<li><a href="about.html">About us</a></li>
+							<li><a href="about.html#our-services">Our services</a></li>
+							<li><a href="https://theteambuildingcompanyuganda.com/" target="_blank" rel="noopener noreferrer">Team Building</a></li>
+							<li><a href="portfolio.html">Portfolio</a></li>
+						</ul>
+					</div> <!-- /.widget -->
+				</div> <!-- /.col-lg-3 -->
+
+				<div class="col-lg-3">
+					<div class="widget">
+						<h3>Contact</h3>
+						<address>Kampala, Uganda</address>
+						<ul class="list-unstyled links mb-4">
+							<li><a href="mailto:info@vectorevents.co.ug">info@vectorevents.co.ug</a></li>
+							<li><a href="tel:+256701795168">+256 701795168</a></li>
+							<li><a href="tel:+256777014635">+256 777 014635</a></li>
+						</ul>
+					</div> <!-- /.widget -->
+				</div> <!-- /.col-lg-3 -->
+
+				<div class="col-lg-3">
+					<div class="widget h-100">
+						<h3>Location</h3>
+						<iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d4084383.315653637!2d29.6586271!3d1.3832882!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x177dbdc55bba9b47%3A0xd63fb8c67b509d85!2sVector%20Events!5e0!3m2!1sen!2sza!4v1769464799855!5m2!1sen!2sza" width="100%" height="250" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+					</div>
+				</div>
+
+			</div> <!-- /.row -->
+
+			<div class="row mt-5">
+				<div class="col-12 text-center">
+					<p class="mb-0">Copyright &copy;<script>document.write(new Date().getFullYear());</script>. All Rights Reserved. &mdash; Vector Events.
+					</p>
+				</div>
+			</div> <!-- /.container -->
+		</div> <!-- /.site-footer -->
+
+		<!-- Preloader -->
+		<div id="overlayer"></div>
+		<div class="loader">
+			<div class="spinner-border text-primary" role="status">
+				<span class="visually-hidden">Loading...</span>
+			</div>
+		</div>
+
+
+		<script src="js/bootstrap.bundle.min.js"></script>
+		<script src="js/tiny-slider.js"></script>
+		<script src="js/aos.js"></script>
+		<script src="js/navbar.js"></script>
+		<script src="js/counter.js"></script>
+		<script src="js/rellax.js"></script>
+		<script src="js/flatpickr.js"></script>
+		<script src="js/glightbox.min.js"></script>
+		<script src="js/custom.js"></script>
+		<script>
+			(function () {
+				function highlightService(id) {
+					var item = document.getElementById(id);
+					if (!item) return;
+
+					setTimeout(function () {
+						item.scrollIntoView({ behavior: 'smooth', block: 'start' });
+						item.classList.add('is-highlighted');
+						setTimeout(function () {
+							item.classList.remove('is-highlighted');
+						}, 1400);
+					}, 80);
+				}
+
+				function highlightFromHash() {
+					if (location.hash.length > 1) highlightService(location.hash.slice(1));
+				}
+
+				document.querySelectorAll('.sub-menu a[href*="#"]').forEach(function (link) {
+					link.addEventListener('click', function () {
+						var hash = this.getAttribute('href').split('#')[1];
+						if (hash) highlightService(hash);
+					});
+				});
+
+				window.addEventListener('DOMContentLoaded', highlightFromHash);
+				window.addEventListener('hashchange', highlightFromHash);
+			})();
+		</script>
+</body>
+
+</html>

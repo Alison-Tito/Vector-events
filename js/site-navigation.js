@@ -14,11 +14,10 @@
 		['Conference Management', 'conference-management.html'],
 		['Meeting Management', 'meeting-management.html'],
 		['Corporate Experiences', 'corporate-experiences.html'],
-		['Team Building', 'team-building.html'],
-		['Conference Energizers', 'conference-energizers.html'],
-		['Conference Experiences', 'conference-experiences.html']
+		['Team Building', 'team-building.html']
 	];
-	const isServicePage = services.some(([, href]) => href === currentPage);
+	const isServicePage = services.some(([, href]) => href === currentPage)
+		|| ['conference-energizers.html', 'conference-experiences.html'].includes(currentPage);
 	const isWorkPage = currentPage === 'portfolio.html';
 	const isInsightPage = currentPage === 'blog.html' || currentPage === 'single.html';
 	const noContentAnimations = ['about.html', 'portfolio.html', 'blog.html', 'single.html', 'contact.html'].includes(currentPage);

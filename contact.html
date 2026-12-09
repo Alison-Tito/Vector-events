@@ -66,6 +66,27 @@
 	<link rel="stylesheet" href="css/style.css?v=20260630-1">
 	<link rel="stylesheet" href="css/custom-gallery.css">
 
+	<style>
+		.contact-details-card {
+			display: flex;
+			flex-direction: column;
+		}
+
+		.contact-details-image {
+			display: block;
+			width: 100%;
+			min-height: 260px;
+			flex: 1 1 300px;
+			object-fit: cover;
+		}
+
+		@media (max-width: 991.98px) {
+			.contact-details-image {
+				height: 280px;
+				flex: 0 0 auto;
+			}
+		}
+	</style>
 
 	<title>Contact - Vector Events &mdash; Professional Corporate Events in Uganda</title>
 	<script src="js/site-navigation.js?v=3" defer></script>
@@ -141,15 +162,9 @@
 
 	<div class="section bg-light" id="contact" style="padding-bottom: 1rem;">
 		<div class="container">
-			<div class="row justify-content-center mb-5">
-				<div class="col-lg-7 text-center" data-aos="fade-up">
-					<h2 class="heading">Get in Touch</h2>
-					<p class="mb-5">Delivering fun and interactive experiences that bring people together.</p>
-				</div>
-			</div>
-			<div class="row align-items-center">
+			<div class="row align-items-stretch">
 				<div class="col-lg-5 mb-5 mb-lg-0" data-aos="fade-up" data-aos-delay="100">
-					<div class="bg-white p-4 p-md-5 rounded shadow-sm h-100">
+					<div class="bg-white p-4 p-md-5 rounded shadow-sm h-100 contact-details-card">
 						<h3 class="text-black mb-4">VECTOR EVENTS</h3>
 						
 						<div class="d-flex align-items-center mb-3">
@@ -170,18 +185,163 @@
 						</div>
 
 						<p class="text-muted">We design and execute team building programs, conferences, meetings, and event services that bring people together with purpose and impact.</p>
+						<img class="contact-details-image rounded mt-4" src="images/teambuidlingvec%23%20(3).jpg" alt="Team members celebrating together during an outdoor team-building activity" loading="lazy" decoding="async">
 					</div>
 				</div>
 
 				<div class="col-lg-7" data-aos="fade-up" data-aos-delay="200">
 					<div class="bg-white p-4 rounded shadow-sm">
-						<iframe data-tally-src="https://tally.so/embed/5BZ9xo?alignLeft=1&hideTitle=1&transparentBackground=1&dynamicHeight=1" loading="lazy" width="100%" height="313" frameborder="0" marginheight="0" marginwidth="0" title="Contact Form"></iframe>
+						<h3 class="text-black mb-4">Tell us about your event</h3>
+						<form id="event-enquiry-form" action="contact-submit.php" method="post">
+							<div class="row g-3">
+								<div class="col-md-6">
+									<label for="enquiry-name" class="form-label">Name *</label>
+									<input id="enquiry-name" name="name" type="text" class="form-control" autocomplete="name" maxlength="100" required>
+								</div>
+								<div class="col-md-6">
+									<label for="enquiry-organization" class="form-label">Organization *</label>
+									<input id="enquiry-organization" name="organization" type="text" class="form-control" autocomplete="organization" maxlength="120" required>
+								</div>
+								<div class="col-md-6">
+									<label for="enquiry-email" class="form-label">Email *</label>
+									<input id="enquiry-email" name="email" type="email" class="form-control" autocomplete="email" maxlength="254" required>
+								</div>
+								<div class="col-md-6">
+									<label for="enquiry-phone" class="form-label">Phone *</label>
+									<input id="enquiry-phone" name="phone" type="tel" class="form-control" autocomplete="tel" maxlength="40" required>
+								</div>
+								<div class="col-md-6">
+									<label for="enquiry-service" class="form-label">Service required *</label>
+									<select id="enquiry-service" name="service" class="form-control form-select" required>
+										<option value="">Choose a service</option>
+										<option>Conference Management</option>
+										<option>Meeting Management</option>
+										<option>Corporate Experiences</option>
+										<option>Team Building</option>
+										<option>Conference Energizers</option>
+										<option>Conference Experiences</option>
+										<option>Other</option>
+									</select>
+								</div>
+								<div class="col-md-6">
+									<label for="enquiry-participants" class="form-label">Estimated participants *</label>
+									<input id="enquiry-participants" name="participants" type="number" class="form-control" min="1" max="1000000" step="1" required>
+								</div>
+								<div class="col-md-6">
+									<label for="enquiry-date" class="form-label">Preferred event date *</label>
+									<input id="enquiry-date" name="event_date" type="date" class="form-control">
+									<div class="form-check mt-2">
+										<input id="date-undecided" name="date_undecided" type="checkbox" class="form-check-input" value="yes">
+										<label for="date-undecided" class="form-check-label">Date is undecided</label>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<label for="enquiry-venue" class="form-label">Venue or preferred location *</label>
+									<input id="enquiry-venue" name="venue" type="text" class="form-control" maxlength="180">
+									<div class="form-check mt-2">
+										<input id="venue-undecided" name="venue_undecided" type="checkbox" class="form-check-input" value="yes">
+										<label for="venue-undecided" class="form-check-label">Venue is undecided</label>
+									</div>
+								</div>
+								<div class="col-12">
+									<label for="enquiry-budget" class="form-label">Optional budget</label>
+									<input id="enquiry-budget" name="budget" type="text" class="form-control" maxlength="100" placeholder="Include the amount and currency if known">
+								</div>
+								<div class="col-12">
+									<label for="enquiry-requirements" class="form-label">Event requirements *</label>
+									<textarea id="enquiry-requirements" name="requirements" class="form-control" rows="4" maxlength="3000" required></textarea>
+								</div>
+							</div>
+							<div class="visually-hidden" aria-hidden="true">
+								<label for="enquiry-website">Leave this field blank</label>
+								<input id="enquiry-website" name="website" type="text" tabindex="-1" autocomplete="off">
+							</div>
+							<button type="submit" class="btn btn-primary mt-4">Send enquiry</button>
+							<div id="event-enquiry-status" class="alert mt-3" role="status" aria-live="polite" hidden></div>
+							<p class="small text-muted mt-3 mb-0">If the form cannot be submitted, email <a href="mailto:info@vectorevents.co.ug">info@vectorevents.co.ug</a>.</p>
+						</form>
 					</div>
 				</div>
 			</div>
 		</div>
 	</div>
-	<script>var d=document,w="https://tally.so/widgets/embed.js",v=function(){"undefined"!=typeof Tally?Tally.loadEmbeds():d.querySelectorAll("iframe[data-tally-src]:not([src])").forEach((function(e){e.src=e.dataset.tallySrc}))};if("undefined"!=typeof Tally)v();else if(d.querySelector('script[src="'+w+'"]')==null){var s=d.createElement("script");s.src=w,s.onload=v,s.onerror=v,d.body.appendChild(s);}</script>
+	<script>
+		(function () {
+			const form = document.querySelector('#event-enquiry-form');
+			const status = document.querySelector('#event-enquiry-status');
+
+			if (!form || !status) {
+				return;
+			}
+
+			function syncUndecidedField(checkboxName, fieldName) {
+				const undecided = form.elements[checkboxName].checked;
+				const field = form.elements[fieldName];
+				field.disabled = undecided;
+				field.required = !undecided;
+
+				if (undecided) {
+					field.value = '';
+				}
+			}
+
+			function syncDateAndVenue() {
+				syncUndecidedField('date_undecided', 'event_date');
+				syncUndecidedField('venue_undecided', 'venue');
+			}
+
+			function showStatus(message, success) {
+				status.className = 'alert mt-3 ' + (success ? 'alert-success' : 'alert-danger');
+				status.textContent = message;
+				status.hidden = false;
+				status.setAttribute('role', success ? 'status' : 'alert');
+			}
+
+			form.elements.date_undecided.addEventListener('change', syncDateAndVenue);
+			form.elements.venue_undecided.addEventListener('change', syncDateAndVenue);
+			syncDateAndVenue();
+
+			form.addEventListener('submit', async function (event) {
+				event.preventDefault();
+				status.hidden = true;
+				const submitButton = form.querySelector('[type="submit"]');
+				submitButton.disabled = true;
+
+				try {
+					let response;
+					try {
+						response = await fetch(form.action, {
+							method: 'POST',
+							body: new FormData(form),
+							headers: { Accept: 'application/json' }
+						});
+					} catch (error) {
+						showStatus('We could not connect to the form service. Please email info@vectorevents.co.ug directly.', false);
+						return;
+					}
+
+					let result;
+					try {
+						result = await response.json();
+					} catch (error) {
+						showStatus('We could not confirm your submission. Please email info@vectorevents.co.ug directly.', false);
+						return;
+					}
+
+					showStatus(result.message, response.ok && result.success);
+
+					if (response.ok && result.success) {
+						form.reset();
+						syncDateAndVenue();
+					}
+				} catch (error) {
+					showStatus('We could not submit your enquiry. Please email info@vectorevents.co.ug directly.', false);
+				} finally {
+					submitButton.disabled = false;
+				}
+			});
+		})();
+	</script>
 
 	<div class="site-footer">
 		<div class="container">
@@ -210,7 +370,7 @@
 							<li><a href="index.html#home">Home</a></li>
 							<li><a href="about.html">About us</a></li>
 							<li><a href="about.html#our-services">Our services</a></li>
-							<li><a href="https://theteambuildingcompanyuganda.com/" target="_blank" rel="noopener noreferrer">Team Building</a></li>
+							<li><a href="https://theteambuildingcompanyuganda.com/" target="_blank" rel="noopener noreferrer">Professional Development</a></li>
 							<li><a href="portfolio.html">Portfolio</a></li>
 						</ul>
 					</div> <!-- /.widget -->

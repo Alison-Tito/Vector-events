@@ -42,8 +42,6 @@
 						<a href="meeting-management.html">Meeting Management</a>
 						<a href="corporate-experiences.html">Corporate Experiences</a>
 						<a href="team-building.html">Team Building</a>
-						<a href="conference-energizers.html">Conference Energizers</a>
-						<a href="conference-experiences.html">Conference Experiences</a>
 					</div>
 				</div>
 				<a href="portfolio.html">Our Work</a>
@@ -67,8 +65,6 @@
 				<a href="meeting-management.html">Meeting Management</a>
 				<a href="corporate-experiences.html">Corporate Experiences</a>
 				<a href="team-building.html">Team Building</a>
-				<a href="conference-energizers.html">Conference Energizers</a>
-				<a href="conference-experiences.html">Conference Experiences</a>
 			</details>
 			<a href="portfolio.html">Our Work</a>
 			<a href="blog.html">Insights</a>
@@ -115,19 +111,19 @@
 				</div>
 				<div class="solution-grid">
 					<article class="solution-card">
-						<span class="card-number">01</span>
+						<span class="card-number" aria-hidden="true"></span>
 						<h3>Team Building</h3>
 						<p>Fun, Engaging Team Building Experiences in Uganda</p>
 						<a href="team-building.html">Explore Team building activities <span aria-hidden="true">&rarr;</span></a>
 					</article>
 					<article class="solution-card">
-						<span class="card-number">01</span>
+						<span class="card-number" aria-hidden="true"></span>
 						<h3>Conference Management</h3>
 						<p>Full conference management, production, summits, forums and delegate coordination.</p>
 						<a href="conference-management.html">Explore conference management <span aria-hidden="true">&rarr;</span></a>
 					</article>
 					<article class="solution-card">
-						<span class="card-number">02</span>
+						<span class="card-number" aria-hidden="true"></span>
 						<h3>Meeting Management</h3>
 						<p>Professional coordination for corporate meetings, workshops, seminars, AGMs and retreats.</p>
 						<a href="meeting-management.html">Explore meeting management <span aria-hidden="true">&rarr;</span></a>
@@ -154,6 +150,58 @@
 						<li>Responsive delivery with trusted partners</li>
 					</ul>
 					<a class="text-link dark" href="about.html">About Vector Events <span aria-hidden="true">&rarr;</span></a>
+				</div>
+			</div>
+		</section>
+
+		<section class="event-capabilities section" aria-labelledby="event-capabilities-title">
+			<div class="container">
+				<div class="capability-grid">
+					<div class="capability-gallery" data-gallery>
+						<div class="capability-gallery-image" aria-live="polite">
+							<img src="images/WhatsApp Image 2026-12-04 at 14.45.43 (1).jpeg" alt="Exhibition and event production setup" loading="lazy" decoding="async" hidden>
+							<img src="images/corporate-1.jpg" alt="Outdoor team-building activity" loading="lazy" decoding="async">
+							<img src="images/teambuidlingvec .jpg" alt="Conference energizer equipment and setup" loading="lazy" decoding="async" hidden>
+							<img src="images/outdoor teambuilding activities(Vector events) 3.JPG" alt="Conference energizer equipment and setup" loading="lazy" decoding="async" hidden>
+							<img src="images/outdoor teambuilding activities (vector events) 3.jfif" alt="Conference energizer equipment and setup" loading="lazy" decoding="async" hidden>
+							<img src="images/outdoor teambuilding activities(Vector events) 1.JPG" alt="Conference energizer equipment and setup" loading="lazy" decoding="async" hidden>
+							<img src="images/confrence%20energizers44.jpg" alt="Conference energizer equipment and setup" loading="lazy" decoding="async" hidden>
+						</div>
+						<div class="capability-gallery-controls">
+							<span>Event equipment</span>
+							<div>
+								<button type="button" data-gallery-previous aria-label="Previous event equipment image">&#8592;</button>
+								<button type="button" data-gallery-next aria-label="Next event equipment image">&#8594;</button>
+							</div>
+						</div>
+					</div>
+
+					<div class="capability-copy">
+						<h2 id="event-capabilities-title">The right equipment, activities and team.</h2>
+						<ul>
+							<li>Equipment for every engagement</li>
+							<li>A variety of activities</li>
+							<li>The right team to deliver</li>
+						</ul>
+					</div>
+
+					<div class="capability-gallery" data-gallery>
+						<div class="capability-gallery-image" aria-live="polite">
+							<img src="images/Picture 1.pngY.png" alt="Participants taking part in an outdoor team-building challenge" loading="lazy" decoding="async">
+							<img src="images/vectorevents uganda (2).webp" alt="A group enjoying an outdoor team-building activity" loading="lazy" decoding="async" hidden>
+							<img src="images/corporate entertaijmnet 33.jpg" alt="Team members enjoying a group activity" loading="lazy" decoding="async" hidden>
+							<img src="images/vectorevents uganda (7).webp" alt="Team members enjoying a group activity" loading="lazy" decoding="async" hidden>
+							<img src="images/corptate team building.jpg" alt="Team members enjoying a group activity" loading="lazy" decoding="async" hidden>
+
+						</div>
+						<div class="capability-gallery-controls">
+							<span>Activities to choose from</span>
+							<div>
+								<button type="button" data-gallery-previous aria-label="Previous activity image">&#8592;</button>
+								<button type="button" data-gallery-next aria-label="Next activity image">&#8594;</button>
+							</div>
+						</div>
+					</div>
 				</div>
 			</div>
 		</section>
@@ -303,7 +351,7 @@
 
 						heroTimer = window.setInterval(function () {
 							moveHeroSlide(1);
-						}, 2000);
+						}, 3000);
 					}
 
 					heroTrack.addEventListener('transitionend', function (event) {
@@ -337,6 +385,26 @@
 
 					startHeroSlider();
 				}
+
+				document.querySelectorAll('[data-gallery]').forEach(function (gallery) {
+					const images = gallery.querySelectorAll('.capability-gallery-image img');
+					const previousButton = gallery.querySelector('[data-gallery-previous]');
+					const nextButton = gallery.querySelector('[data-gallery-next]');
+					let imageIndex = 0;
+
+					function showGalleryImage(direction) {
+						images[imageIndex].hidden = true;
+						imageIndex = (imageIndex + direction + images.length) % images.length;
+						images[imageIndex].hidden = false;
+					}
+
+					previousButton.addEventListener('click', function () {
+						showGalleryImage(-1);
+					});
+					nextButton.addEventListener('click', function () {
+						showGalleryImage(1);
+					});
+				});
 
 				const workGrid = document.querySelector('.work-grid');
 				const workTrack = document.querySelector('.work-track');
@@ -420,7 +488,7 @@
 				<a href="conference-management.html">Conference Management</a>
 				<a href="meeting-management.html">Meeting Management</a>
 				<a href="corporate-experiences.html">Corporate Experiences</a>
-				<a href="team-building.html">Team Building</a>
+				<a href="https://theteambuildingcompanyuganda.com/" target="_blank" rel="noopener noreferrer">Professional Development</a>
 			</div>
 			<div>
 				<h3>Company</h3>

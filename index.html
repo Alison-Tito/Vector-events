@@ -18,7 +18,7 @@
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
-	<link rel="stylesheet" href="css/2027.css?v=4">
+	<link rel="stylesheet" href="css/2027.css?v=7">
 	<script src="js/site-navigation.js?v=3" defer></script>
 </head>
 <body class="home-page">
@@ -81,15 +81,21 @@
 		<section class="hero">
 			<div class="hero-slides" aria-hidden="true">
 				<div class="hero-track">
-					<img class="hero-image" src="images/Confrences%20(vector%20events).jpg" alt="" fetchpriority="high">
-					<img class="hero-image" src="images/corporate-team-building-Kenya-ideas.jpeg" alt="" loading="lazy" decoding="async">
-					<img class="hero-image" src="images/outdoor%20teambuilding%20activities(Vector%20events).JPG" alt="" loading="lazy" decoding="async">
-					<img class="hero-image" src="images/corporate%20confrences.jpg" alt="" loading="lazy" decoding="async">
-					<img class="hero-image" src="images/vectorevents%20uganda%20(2).webp" alt="" loading="lazy" decoding="async">
-					<img class="hero-image" src="images/Confrences%20(vector%20events).jpg" alt="">
+					<img class="hero-image" src="images/corporate%20confrences(vector%20events).jpg" alt="" fetchpriority="low" decoding="async">
+					<img class="hero-image" src="images/corporate%20confrences.jpg" alt="" fetchpriority="high">
+					<img class="hero-image" src="images/corporate-team-building-Kenya-ideas.jpeg" alt="" fetchpriority="low" decoding="async">
+					<img class="hero-image" src="images/outdoor%20teambuilding%20activities(Vector%20events).JPG" alt="" fetchpriority="low" decoding="async">
+					<img class="hero-image" src="images/vectorevents%20uganda%20(2).webp" alt="" fetchpriority="low" decoding="async">
+					<img class="hero-image" src="images/confrence%20energizers44.jpg" alt="" fetchpriority="low" decoding="async">
+					<img class="hero-image" src="images/corporate%20confrences(vector%20events).jpg" alt="" fetchpriority="low" decoding="async">
+					<img class="hero-image" src="images/corporate%20confrences.jpg" alt="">
 				</div>
 			</div>
 			<div class="hero-shade"></div>
+			<div class="hero-controls" role="group" aria-label="Hero image controls">
+				<button class="hero-arrow hero-arrow-prev" type="button" aria-label="Previous hero image">&#8592;</button>
+				<button class="hero-arrow hero-arrow-next" type="button" aria-label="Next hero image">&#8594;</button>
+			</div>
 			<div class="container hero-content">
 				<p class="eyebrow">Business events &amp; corporate experiences</p>
 				<h1>Exceptional Business Events.<br><em>Memorable Experiences.</em></h1>
@@ -133,9 +139,9 @@
 		<section class="differentiator section">
 			<div class="container split">
 				<div class="split-image">
-					<img class="split-image-main" src="images/corptate%20team%20building.jpg" alt="Colleagues taking part in an outdoor team-building activity" loading="lazy" decoding="async">
-					<img src="images/confrence%20energizers.jpg" alt="Conference participants joining an energizer activity" loading="lazy" decoding="async">
-					<img src="images/corporate-1.jpg" alt="Team members working together during an outdoor challenge" loading="lazy" decoding="async">
+					<img class="split-image-main" src="images/corprate%20experincxes.jpg" alt="Colleagues taking part in an outdoor team-building activity" loading="lazy" decoding="async">
+					<img src="images/outdoor%20teambuilding%20activities(Vector%20events)%203.JPG" alt="Outdoor team-building activities" loading="lazy" decoding="async">
+					<img src="images/Exibitions(vector events).jpg" alt="Trade fair exhibit" loading="lazy" decoding="async">
 				</div>
 				<div class="split-copy">
 					<p class="eyebrow">The Vector Events approach</p>
@@ -235,6 +241,103 @@
 
 		<script>
 			(function () {
+				const hero = document.querySelector('.hero');
+				const heroTrack = document.querySelector('.hero-track');
+				const heroImages = heroTrack ? heroTrack.querySelectorAll('.hero-image') : [];
+				const previousHeroButton = hero ? hero.querySelector('.hero-arrow-prev') : null;
+				const nextHeroButton = hero ? hero.querySelector('.hero-arrow-next') : null;
+				const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+				if (hero && heroTrack && heroImages.length > 2 && previousHeroButton && nextHeroButton) {
+					const heroSlideCount = heroImages.length - 2;
+					let heroIndex = 1;
+					let heroTimer = null;
+					let heroMoving = false;
+
+					function stopHeroSlider() {
+						if (heroTimer) {
+							window.clearInterval(heroTimer);
+							heroTimer = null;
+						}
+					}
+
+					function resetHeroPosition(index) {
+						heroTrack.style.transition = 'none';
+						heroIndex = index;
+						heroTrack.style.transform = 'translateX(-' + (heroIndex * 100 / heroImages.length) + '%)';
+						void heroTrack.offsetWidth;
+						heroTrack.style.transition = '';
+					}
+
+					function normalizeHeroLoop() {
+						if (heroIndex === 0) {
+							resetHeroPosition(heroSlideCount);
+						} else if (heroIndex === heroSlideCount + 1) {
+							resetHeroPosition(1);
+						}
+					}
+
+					function moveHeroSlide(direction) {
+						if (heroMoving) {
+							return;
+						}
+
+						heroIndex += direction;
+						heroMoving = !reduceMotion;
+						heroTrack.style.transform = 'translateX(-' + (heroIndex * 100 / heroImages.length) + '%)';
+
+						if (reduceMotion) {
+							normalizeHeroLoop();
+						} else {
+							window.setTimeout(function () {
+								normalizeHeroLoop();
+								heroMoving = false;
+							}, 1000);
+						}
+					}
+
+					function startHeroSlider() {
+						if (heroTimer || document.hidden || hero.contains(document.activeElement)) {
+							return;
+						}
+
+						heroTimer = window.setInterval(function () {
+							moveHeroSlide(1);
+						}, 2000);
+					}
+
+					heroTrack.addEventListener('transitionend', function (event) {
+						if (event.propertyName !== 'transform') {
+							return;
+						}
+
+						normalizeHeroLoop();
+						heroMoving = false;
+					});
+
+					previousHeroButton.addEventListener('click', function () {
+						moveHeroSlide(-1);
+					});
+					nextHeroButton.addEventListener('click', function () {
+						moveHeroSlide(1);
+					});
+					hero.addEventListener('focusin', stopHeroSlider);
+					hero.addEventListener('focusout', function (event) {
+						if (!hero.contains(event.relatedTarget)) {
+							startHeroSlider();
+						}
+					});
+					document.addEventListener('visibilitychange', function () {
+						if (document.hidden) {
+							stopHeroSlider();
+						} else {
+							startHeroSlider();
+						}
+					});
+
+					startHeroSlider();
+				}
+
 				const workGrid = document.querySelector('.work-grid');
 				const workTrack = document.querySelector('.work-track');
 				const workSets = document.querySelectorAll('.work-set');
@@ -248,7 +351,6 @@
 				let position = 0;
 				let previousTime = 0;
 				let paused = false;
-				const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 				function getSetWidth() {
 					return workSets[0].getBoundingClientRect().width + 24;
 				}

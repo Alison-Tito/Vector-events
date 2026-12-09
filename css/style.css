@@ -15687,6 +15687,15 @@ textarea {
   gap: 18px;
 }
 
+.team-approach-section {
+  padding-top: 0;
+}
+
+.team-approach-image {
+  height: 380px;
+  object-fit: cover;
+}
+
 .team-approach-item h3 {
   font-size: 1.05rem;
   font-weight: 700;
@@ -15766,6 +15775,11 @@ textarea {
     height: 110px;
   }
 
+  .team-approach-image {
+    height: 320px;
+    margin-top: 24px;
+  }
+
   .team-cta-panel {
     margin-top: 24px;
   }
@@ -15782,5 +15796,9 @@ textarea {
 
   .team-gallery-secondary {
     height: 100px;
+  }
+
+  .team-approach-image {
+    height: 240px;
   }
 }

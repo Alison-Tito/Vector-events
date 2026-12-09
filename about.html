@@ -114,12 +114,57 @@
 		.svc-goal {
 			background-color: #62348e;
 			color: #fff;
+			text-align: center;
 		}
 
 		.svc-goal .svc-eyebrow {
 			color: #c9b3e2;
 			font-size: .95rem;
 			letter-spacing: .18em;
+		}
+
+		.svc-goal-heading {
+			margin-bottom: 1.5rem;
+			color: #fff;
+			font-family: "Brygada 1918", Georgia, serif;
+			font-size: clamp(1.8rem, 3vw, 2.5rem);
+		}
+
+		.svc-goal-tabs {
+			justify-content: center;
+			flex-wrap: wrap;
+			gap: .75rem;
+			margin-bottom: 1.5rem;
+			border: 0;
+		}
+
+		.svc-goal-content {
+			max-width: 1000px;
+			margin-inline: auto;
+			padding-top: 1rem;
+		}
+
+		.svc-goal-tabs .nav-link {
+			padding: .7rem 1.15rem;
+			border: 1px solid rgba(255, 255, 255, .45);
+			border-radius: 999px;
+			background: transparent;
+			color: rgba(255, 255, 255, .72);
+			font-weight: 600;
+			transition: background-color .2s ease, border-color .2s ease, color .2s ease;
+		}
+
+		.svc-goal-tabs .nav-link:hover,
+		.svc-goal-tabs .nav-link:focus {
+			border-color: #f6c177;
+			background: rgba(246, 193, 119, .12);
+			color: #fff;
+		}
+
+		.svc-goal-tabs .nav-link.active {
+			border-color: #f6c177;
+			background: #f6c177;
+			color: #39204f;
 		}
 
 		.svc-statement {
@@ -240,6 +285,7 @@
 
 
 	<title>About - Vector Events &mdash; Professional Corporate Events in Uganda</title>
+	<script src="js/site-navigation.js?v=3" defer></script>
 </head>
 
 <body>
@@ -271,9 +317,9 @@
 							<li class="has-dropdown">
 								<a href="about.html#our-services">Our services</a>
 								<ul class="sub-menu">
-									<li><a href="about.html#event-management">Event Management</a></li>
-									<li><a href="about.html#event-production">Event Production</a></li>
-									<li><a href="about.html#engagement">Engagement &amp; Entertainment</a></li>
+									<li><a href="about.html#event-management">Conference Management</a></li>
+									<li><a href="about.html#event-production">Meeting Management</a></li>
+									<li><a href="about.html#engagement">Corporate Experiences</a></li>
 								</ul>
 							</li>
 							<li><a href="https://theteambuildingcompanyuganda.com/" target="_blank" rel="noopener noreferrer">Team Building</a></li>
@@ -301,7 +347,7 @@
 
 	<div class="hero overlay">
 		<div class="img-bg rellax" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%;">
-			<img src="images/vectorevents uganda (7).webp" alt="Image" class="img-fluid"
+			<img src="images/corpotrate%20experinces.jpg" alt="Colleagues connecting during a corporate experience" class="img-fluid"
 				style="object-fit: cover; width: 100%; height: 100%;">
 			<div
 				style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.4); backdrop-filter: blur(2px);">
@@ -311,7 +357,7 @@
 			<div class="row align-items-center justify-content-center">
 				<div class="col-lg-8 mx-auto text-center">
 					<h1 class="heading" data-aos="fade-up">About Vector Events</h1>
-					<p data-aos="fade-up" class="mb-5">Creating well-organized, creative, and memorable events.</p>
+					<p data-aos="fade-up" class="mb-5">We help organizations bring people together through professionally managed conferences, seamless meetings and engaging corporate experiences.</p>
 				</div>
 			</div>
 		</div>
@@ -321,13 +367,18 @@
 		<div class="container">
 			<div class="row align-items-center justify-content-between">
 				<div class="col-lg-6 order-lg-2 mb-5 mb-lg-0">
-					<div class="image-stack mb-5 mb-lg-0">
-						<div class="image-stack__item image-stack__item--bottom" data-aos="fade-up">
-							<img src="images/img_v_1.jpg" alt="Image" class="img-fluid rellax ">
+					<div class="about-image-gallery mb-5 mb-lg-0">
+						<div class="about-image-main" data-aos="fade-up">
+							<img src="images/Confreneces%20(vector%20events).jpg" alt="Conference venue set with stage lighting" class="img-fluid" loading="lazy" decoding="async">
 						</div>
-						<div class="image-stack__item image-stack__item--top" data-aos="fade-up" data-aos-delay="100"
-							data-rellax-percentage="0.5">
-							<img src="images/img_v_2.jpg" alt="Image" class="img-fluid">
+						<div data-aos="fade-up" data-aos-delay="100">
+							<img src="images/confrenceee%2066.jpg" alt="Conference attendees participating in a session" class="img-fluid" loading="lazy" decoding="async">
+						</div>
+						<div data-aos="fade-up" data-aos-delay="200">
+							<img src="images/The-olympics-4.jpg" alt="Colleagues taking part in an outdoor team challenge" class="img-fluid" loading="lazy" decoding="async">
+						</div>
+						<div data-aos="fade-up" data-aos-delay="300">
+							<img src="images/_con.jpg" alt="Interactive games area prepared for event participants" class="img-fluid" loading="lazy" decoding="async">
 						</div>
 					</div>
 
@@ -365,6 +416,79 @@
 		</div>
 	</div>
 
+	<div class="section svc-goal">
+		<div class="container">
+			<div data-aos="fade-up">
+				<span class="svc-eyebrow">Our purpose</span>
+				<h2 class="svc-goal-heading">What We Stand For</h2>
+				<ul class="nav nav-tabs svc-goal-tabs" role="tablist" aria-label="Our purpose and values">
+					<li class="nav-item" role="presentation">
+						<button class="nav-link active" id="goal-tab-mission" type="button" role="tab"
+							data-bs-toggle="tab" data-bs-target="#goal-panel-mission" aria-controls="goal-panel-mission"
+							aria-selected="true">Mission</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button class="nav-link" id="goal-tab-vision" type="button" role="tab"
+							data-bs-toggle="tab" data-bs-target="#goal-panel-vision" aria-controls="goal-panel-vision"
+							aria-selected="false">Vision</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button class="nav-link" id="goal-tab-positioning" type="button" role="tab"
+							data-bs-toggle="tab" data-bs-target="#goal-panel-positioning" aria-controls="goal-panel-positioning"
+							aria-selected="false">Positioning</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button class="nav-link" id="goal-tab-advantage" type="button" role="tab"
+							data-bs-toggle="tab" data-bs-target="#goal-panel-advantage" aria-controls="goal-panel-advantage"
+							aria-selected="false">Competitive Advantage</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button class="nav-link" id="goal-tab-promise" type="button" role="tab"
+							data-bs-toggle="tab" data-bs-target="#goal-panel-promise" aria-controls="goal-panel-promise"
+							aria-selected="false">Brand Promise</button>
+					</li>
+					<li class="nav-item" role="presentation">
+						<button class="nav-link" id="goal-tab-values" type="button" role="tab"
+							data-bs-toggle="tab" data-bs-target="#goal-panel-values" aria-controls="goal-panel-values"
+							aria-selected="false">Values</button>
+					</li>
+				</ul>
+				<div class="tab-content svc-goal-content">
+					<div class="tab-pane active" id="goal-panel-mission" role="tabpanel"
+						aria-labelledby="goal-tab-mission" tabindex="0">
+						<p class="svc-statement">To help organizations bring people together through professionally
+							managed business events and meaningful, engaging participant experiences.</p>
+					</div>
+					<div class="tab-pane" id="goal-panel-vision" role="tabpanel"
+						aria-labelledby="goal-tab-vision" tabindex="0">
+						<p class="svc-statement">To become a leading business events and corporate experiences company
+							in Uganda, with the capability to serve regional and international clients.</p>
+					</div>
+					<div class="tab-pane" id="goal-panel-positioning" role="tabpanel"
+						aria-labelledby="goal-tab-positioning" tabindex="0">
+						<p class="svc-statement">Vector Events is a business events and corporate experiences company
+							specializing in conference management, meeting management and participant engagement.</p>
+					</div>
+					<div class="tab-pane" id="goal-panel-advantage" role="tabpanel"
+						aria-labelledby="goal-tab-advantage" tabindex="0">
+						<p class="svc-statement">Combine reliable planning and execution with engaging experiences,
+							local venue knowledge, specialist teams and repeatable operating systems.</p>
+					</div>
+					<div class="tab-pane" id="goal-panel-promise" role="tabpanel"
+						aria-labelledby="goal-tab-promise" tabindex="0">
+						<p class="svc-statement">Professionally managed gatherings and memorable experiences.</p>
+					</div>
+					<div class="tab-pane" id="goal-panel-values" role="tabpanel"
+						aria-labelledby="goal-tab-values" tabindex="0">
+						<p class="svc-statement">Professionalism, integrity, customer understanding, creativity,
+							accountability, safety and continuous improvement.</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+
 	<div class="section service-section-1 bg-light">
 		<div class="container">
 			<div class="row mb-5 justify-content-center text-center">
@@ -377,72 +501,58 @@
 			</div>
 			<div class="row">
 				<div class="col-6 col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="100">
-					<div class="service-card h-100 p-4 bg-white rounded shadow-sm">
+					<a href="conference-management.html" class="service-card h-100 p-4 bg-white rounded shadow-sm d-block text-decoration-none">
 						<div class="icon-wrapper mb-4 text-primary">
 							<span class="fa-solid fa-users service-icon"></span>
 						</div>
 						<h3>Corporate Conferences & Meetings</h3>
-					</div>
+					</a>
 				</div>
 				<div class="col-6 col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="200">
-					<div class="service-card h-100 p-4 bg-white rounded shadow-sm">
+					<a href="team-building.html" class="service-card h-100 p-4 bg-white rounded shadow-sm d-block text-decoration-none">
 						<div class="icon-wrapper mb-4 text-primary">
 							<span class="fa-solid fa-people-group service-icon"></span>
 						</div>
 						<h3>Team Building & Staff Engagement</h3>
-					</div>
+					</a>
 				</div>
 				<div class="col-6 col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="300">
-					<div class="service-card h-100 p-4 bg-white rounded shadow-sm">
+					<a href="corporate-experiences.html" class="service-card h-100 p-4 bg-white rounded shadow-sm d-block text-decoration-none">
 						<div class="icon-wrapper mb-4 text-primary">
 							<span class="fa-solid fa-rocket service-icon"></span>
 						</div>
 						<h3>Product Launches & Brand Activations</h3>
-					</div>
+					</a>
 				</div>
 				<div class="col-6 col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="400">
-					<div class="service-card h-100 p-4 bg-white rounded shadow-sm">
+					<a href="meeting-management.html" class="service-card h-100 p-4 bg-white rounded shadow-sm d-block text-decoration-none">
 						<div class="icon-wrapper mb-4 text-primary">
 							<span class="fa-solid fa-chalkboard-user service-icon"></span>
 						</div>
 						<h3>Workshops, Trainings & Symposiums</h3>
-					</div>
+					</a>
 				</div>
 				<div class="col-6 col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="500">
-					<div class="service-card h-100 p-4 bg-white rounded shadow-sm">
+					<a href="conference-management.html" class="service-card h-100 p-4 bg-white rounded shadow-sm d-block text-decoration-none">
 						<div class="icon-wrapper mb-4 text-primary">
 							<span class="fa-solid fa-store service-icon"></span>
 						</div>
 						<h3>Exhibitions & Trade Shows</h3>
-					</div>
+					</a>
 				</div>
 				<div class="col-6 col-md-6 col-lg-4 mb-4" data-aos="fade-up" data-aos-delay="600">
-					<div class="service-card h-100 p-4 bg-white rounded shadow-sm">
+					<a href="corporate-experiences.html" class="service-card h-100 p-4 bg-white rounded shadow-sm d-block text-decoration-none">
 						<div class="icon-wrapper mb-4 text-primary">
 							<span class="fa-solid fa-champagne-glasses service-icon"></span>
 						</div>
 						<h3>Corporate Dinners & Award Nights</h3>
-					</div>
+					</a>
 				</div>
 			</div>
 		</div>
 	</div>
 
-	<div class="section svc-goal">
-		<div class="container">
-			<div class="row">
-				<div class="col-lg-2" data-aos="fade-up">
-					<span class="svc-eyebrow">The goal</span>
-				</div>
-				<div class="col-lg-9 offset-lg-1" data-aos="fade-up" data-aos-delay="100">
-					<p class="svc-statement">To become East Africa's leading experience company, designing, producing,
-						and managing events that bring people together through <em>meaningful, interactive, and memorable
-							experiences.</em></p>
-				</div>
-			</div>
-		</div>
-	</div>
-
+	
 	<div class="section" id="our-services">
 		<div class="container">
 			<div class="row align-items-end mb-4">
@@ -487,71 +597,44 @@
 			<div class="svc-services mt-5" id="capabilities" data-aos="fade-up" data-aos-delay="100">
 				<div class="svc-service-card" id="event-management">
 					<div class="svc-service-head">
-						<h3>Event Management</h3>
+						<h3>Conference Management</h3>
 					</div>
 					<div class="svc-service-body">
-						<p class="svc-body-intro">End-to-end coordination from concept and budget through guest
-							experience and close-out.</p>
 						<ul class="list-unstyled svc-grid">
-							<li>Conference Management</li>
-							<li>Award Ceremonies</li>
-							<li>Exhibitions</li>
-							<li>Roadshows</li>
-							<li>Fundraising Events</li>
-							<li>Venue Sourcing</li>
-							<li>Budget Management</li>
-							<li>Supplier Coordination</li>
-							<li>Registration Management</li>
-							<li>Event Branding</li>
-							<li>Guest Management</li>
-							<li>Project Management</li>
+							<li>Full conference management</li>
+							<li>Production</li>
+							<li>Summits and forums</li>
+							<li>Delegate management</li>
 						</ul>
 					</div>
 				</div>
 
 				<div class="svc-service-card" id="event-production">
 					<div class="svc-service-head">
-						<h3>Event Production</h3>
+						<h3>Meeting Management</h3>
 					</div>
 					<div class="svc-service-body">
-						<p class="svc-body-intro">Technical and structural delivery built for scale, reliability, and
-							a polished room experience.</p>
 						<ul class="list-unstyled svc-grid">
-							<li>Stage, Sound &amp; Light Design</li>
-							<li>Event Structure Setup</li>
-							<li>Event Flooring</li>
-							<li>Power Distribution</li>
-							<li>Lighting</li>
-							<li>Sound</li>
-							<li>LED Screens</li>
-							<li>Furniture Hire</li>
-							<li>Tent Solutions</li>
-							<li>Technical Production</li>
-							<li>Signage</li>
-							<li>Printing</li>
-							<li>Installation</li>
+							<li>Corporate meetings</li>
+							<li>Workshops and seminars</li>
+							<li>Annual general meetings</li>
+							<li>Strategic planning retreats</li>
 						</ul>
 					</div>
 				</div>
 
 				<div class="svc-service-card" id="engagement">
 					<div class="svc-service-head">
-						<h3>Engagement &amp; Entertainment</h3>
+						<h3>Corporate Experiences</h3>
 					</div>
 					<div class="svc-service-body">
-						<p class="svc-body-intro">Interactive experiences that energize teams, connect audiences, and
-							activate brands.</p>
 						<ul class="list-unstyled svc-grid">
-							<li>Corporate Team Building</li>
+							<li>Team building</li>
 							<li>Conference Energizers</li>
+							<li>Conference experiences</li>
+							<li>Employee engagement</li>
 							<li>Corporate Fun Days</li>
-							<li>Wedding Entertainment</li>
-							<li>Photo &amp; Video (Photobooths)</li>
-							<li>Wedding Lawn Games</li>
-							<li>Brand Activations</li>
-							<li>Interactive Games</li>
-							<li>Prizes &amp; Giveaways</li>
-							<li>Consumer Engagement</li>
+							<li>Corporate entertainment</li>
 						</ul>
 					</div>
 				</div>
@@ -648,7 +731,6 @@
 		<script src="js/bootstrap.bundle.min.js"></script>
 		<script src="js/tiny-slider.js"></script>
 		<script src="js/aos.js"></script>
-		<script src="js/navbar.js"></script>
 		<script src="js/counter.js"></script>
 		<script src="js/rellax.js"></script>
 		<script src="js/flatpickr.js"></script>

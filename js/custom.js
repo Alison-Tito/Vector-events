@@ -4,8 +4,9 @@
 
 
 	AOS.init({
-		duration: 800,
-		easing: 'slide',
+		duration: 350,
+		delay: 0,
+		easing: 'ease-out',
 		once: true
 	});
 

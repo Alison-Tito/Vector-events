@@ -15122,12 +15122,14 @@ textarea {
   position: relative;
   z-index: 1;
   margin-top: -20px;
-  padding-top: 9rem;
+  margin-bottom: 0;
+  padding-top: 4rem;
+  padding-bottom: 0;
 }
 
 @media (max-width: 991.98px) {
   .service-section-1 {
-    padding-top: 3rem;
+    padding-top: 2rem;
   }
 }
 
@@ -15486,6 +15488,11 @@ textarea {
 .service-card:hover {
   transform: translateY(-10px);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.service-card:focus-visible {
+  outline: 3px solid #62348e;
+  outline-offset: 3px;
 }
 
 .service-card .icon-wrapper {

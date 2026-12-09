@@ -1,0 +1,67 @@
+[data-aos][data-aos][data-aos] {
+	transition-duration: 350ms !important;
+}
+
+.aos-animate[data-aos][data-aos][data-aos-delay] {
+	transition-delay: 70ms !important;
+}
+
+.hero h1 {
+	animation: hero-heading-fall 500ms cubic-bezier(.2, .8, .25, 1) both;
+}
+
+@keyframes hero-heading-fall {
+	0% {
+		opacity: 0;
+		transform: translateY(-32px);
+	}
+	75% {
+		opacity: 1;
+		transform: translateY(3px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateY(0);
+	}
+}
+
+body.home-page .hero h1 {
+	animation-name: hero-heading-slide-right;
+}
+
+body.no-content-animations [data-aos][data-aos][data-aos] {
+	opacity: 1 !important;
+	transform: none !important;
+	transition: none !important;
+}
+
+body.no-content-animations .hero h1 {
+	animation: none !important;
+}
+
+body.team-building-page .section [data-aos] {
+	opacity: 1 !important;
+	transform: none !important;
+	transition: none !important;
+}
+
+@keyframes hero-heading-slide-right {
+	0% {
+		opacity: 0;
+		transform: translateX(60px);
+	}
+	80% {
+		opacity: 1;
+		transform: translateX(-4px);
+	}
+	100% {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.hero h1, body.home-page .hero h1 {
+		animation: none;
+	}
+}

@@ -44,7 +44,6 @@
 				</div>
 				<a href="portfolio.html"${isWorkPage ? ' aria-current="page"' : ''}>Our Work</a>
 				<a href="blog.html"${isInsightPage ? ' aria-current="page"' : ''}>Insights</a>
-				<a href="https://theteambuildingcompanyuganda.com/" target="_blank" rel="noopener noreferrer">Professional Development</a>
 				<a href="contact.html"${currentPage === 'contact.html' ? ' aria-current="page"' : ''}>Contact</a>
 			</nav>
 			<a class="ve-proposal" href="contact.html#contact">Request a Proposal</a>
@@ -61,7 +60,6 @@
 			</details>
 			<a href="portfolio.html"${isWorkPage ? ' aria-current="page"' : ''}>Our Work</a>
 			<a href="blog.html"${isInsightPage ? ' aria-current="page"' : ''}>Insights</a>
-			<a href="https://theteambuildingcompanyuganda.com/" target="_blank" rel="noopener noreferrer">Professional Development</a>
 			<a href="contact.html"${currentPage === 'contact.html' ? ' aria-current="page"' : ''}>Contact</a>
 			<a class="ve-proposal" href="contact.html#contact">Request a Proposal</a>
 		</nav>`;

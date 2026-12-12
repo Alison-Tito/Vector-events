@@ -33,7 +33,7 @@
 	header.innerHTML = `
 		<div class="ve-header-inner">
 			<a class="ve-brand" href="index.html" aria-label="Vector Events home">
-				<img src="images/vector-events-uganda-logo.png" alt="Vector Events">
+				<img src="images/vector events logo (2).jpeg" alt="Vector Events">
 			</a>
 			<nav class="ve-desktop-nav" aria-label="Primary navigation">
 				<a href="index.html"${currentPage === 'index.html' ? ' aria-current="page"' : ''}>Home</a>

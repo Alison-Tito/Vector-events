@@ -1,7 +1,7 @@
 (() => {
 	const stylesheet = document.createElement('link');
 	stylesheet.rel = 'stylesheet';
-	stylesheet.href = 'css/site-navigation.css?v=1';
+	stylesheet.href = 'css/site-navigation.css?v=2';
 	document.head.appendChild(stylesheet);
 
 	const animationStylesheet = document.createElement('link');

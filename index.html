@@ -78,23 +78,17 @@
 		<section class="hero">
 			<div class="hero-slides" aria-hidden="true">
 				<div class="hero-track">
+					<img class="hero-image" src="images/corporate%20confrences.jpg" alt="">
 					<img class="hero-image" src="images/corporate%20confrences(vector%20events).jpg" alt="" fetchpriority="low" decoding="async">
-					<img class="hero-image" src="images/corporate%20confrences.jpg" alt="" fetchpriority="high">
-					<img class="hero-image" src="images/corporate-team-building-Kenya-ideas.jpeg" alt="" fetchpriority="low" decoding="async">
 					<img class="hero-image" src="images/outdoor%20teambuilding%20activities(Vector%20events).JPG" alt="" fetchpriority="low" decoding="async">
 					<img class="hero-image" src="images/vectorevents%20uganda%20(2).webp" alt="" fetchpriority="low" decoding="async">
 					<img class="hero-image" src="images/confrence%20energizers44.jpg" alt="" fetchpriority="low" decoding="async">
 					<img class="hero-image" src="images/corporate%20confrences(vector%20events).jpg" alt="" fetchpriority="low" decoding="async">
-					<img class="hero-image" src="images/corporate%20confrences.jpg" alt="">
+
 				</div>
 			</div>
 			<div class="hero-shade"></div>
-			<div class="hero-controls" role="group" aria-label="Hero image controls">
-				<button class="hero-arrow hero-arrow-prev" type="button" aria-label="Previous hero image">&#8592;</button>
-				<button class="hero-arrow hero-arrow-next" type="button" aria-label="Next hero image">&#8594;</button>
-			</div>
 			<div class="container hero-content">
-				<p class="eyebrow">Business events &amp; corporate experiences</p>
 				<h1>Exceptional Business Events.<br><em>Memorable Experiences.</em></h1>
 				<p class="hero-copy">Your partner for professionally managed conferences, meetings and engaging corporate experiences in Uganda.</p>
 				<div class="hero-actions">
@@ -103,6 +97,10 @@
 				</div>
 			</div>
 		</section>
+		<div class="container hero-controls" role="group" aria-label="Hero image controls">
+			<button class="hero-arrow hero-arrow-prev" type="button" aria-label="Previous hero image">&#8592;</button>
+			<button class="hero-arrow hero-arrow-next" type="button" aria-label="Next hero image">&#8594;</button>
+		</div>
 
 		<section class="solutions section" id="solutions">
 			<div class="container">
@@ -324,16 +322,31 @@
 			(function () {
 				const hero = document.querySelector('.hero');
 				const heroTrack = document.querySelector('.hero-track');
-				const heroImages = heroTrack ? heroTrack.querySelectorAll('.hero-image') : [];
-				const previousHeroButton = hero ? hero.querySelector('.hero-arrow-prev') : null;
-				const nextHeroButton = hero ? hero.querySelector('.hero-arrow-next') : null;
+				const heroImages = heroTrack ? Array.from(heroTrack.querySelectorAll('.hero-image')) : [];
+				const heroControls = document.querySelector('.hero-controls');
+				const previousHeroButton = heroControls ? heroControls.querySelector('.hero-arrow-prev') : null;
+				const nextHeroButton = heroControls ? heroControls.querySelector('.hero-arrow-next') : null;
 				const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-				if (hero && heroTrack && heroImages.length > 2 && previousHeroButton && nextHeroButton) {
-					const heroSlideCount = heroImages.length - 2;
+				if (hero && heroTrack && heroImages.length > 1 && previousHeroButton && nextHeroButton) {
+					heroTrack.style.transition = 'none';
+					heroTrack.insertBefore(heroImages[heroImages.length - 1].cloneNode(true), heroImages[0]);
+					heroTrack.appendChild(heroImages[0].cloneNode(true));
+					const trackImages = heroTrack.querySelectorAll('.hero-image');
+					const trackImageWidth = 100 / trackImages.length;
+					heroTrack.style.width = trackImages.length * 100 + '%';
+					trackImages.forEach(function (image) {
+						image.style.flex = '0 0 ' + trackImageWidth + '%';
+						image.style.width = trackImageWidth + '%';
+					});
+					const heroSlideCount = heroImages.length;
 					let heroIndex = 1;
 					let heroTimer = null;
 					let heroMoving = false;
+
+					heroTrack.style.transform = 'translateX(-' + (heroIndex * trackImageWidth) + '%)';
+					void heroTrack.offsetWidth;
+					heroTrack.style.transition = '';
 
 					function stopHeroSlider() {
 						if (heroTimer) {
@@ -345,7 +358,7 @@
 					function resetHeroPosition(index) {
 						heroTrack.style.transition = 'none';
 						heroIndex = index;
-						heroTrack.style.transform = 'translateX(-' + (heroIndex * 100 / heroImages.length) + '%)';
+						heroTrack.style.transform = 'translateX(-' + (heroIndex * trackImageWidth) + '%)';
 						void heroTrack.offsetWidth;
 						heroTrack.style.transition = '';
 					}
@@ -365,7 +378,7 @@
 
 						heroIndex += direction;
 						heroMoving = !reduceMotion;
-						heroTrack.style.transform = 'translateX(-' + (heroIndex * 100 / heroImages.length) + '%)';
+						heroTrack.style.transform = 'translateX(-' + (heroIndex * trackImageWidth) + '%)';
 
 						if (reduceMotion) {
 							normalizeHeroLoop();
@@ -378,7 +391,7 @@
 					}
 
 					function startHeroSlider() {
-						if (heroTimer || document.hidden || hero.contains(document.activeElement)) {
+						if (heroTimer || document.hidden || hero.contains(document.activeElement) || heroControls.contains(document.activeElement)) {
 							return;
 						}
 
@@ -402,12 +415,16 @@
 					nextHeroButton.addEventListener('click', function () {
 						moveHeroSlide(1);
 					});
-					hero.addEventListener('focusin', stopHeroSlider);
-					hero.addEventListener('focusout', function (event) {
-						if (!hero.contains(event.relatedTarget)) {
+					function resumeHeroSliderAfterFocus(event) {
+						if (!hero.contains(event.relatedTarget) && !heroControls.contains(event.relatedTarget)) {
 							startHeroSlider();
 						}
-					});
+					}
+
+					hero.addEventListener('focusin', stopHeroSlider);
+					hero.addEventListener('focusout', resumeHeroSliderAfterFocus);
+					heroControls.addEventListener('focusin', stopHeroSlider);
+					heroControls.addEventListener('focusout', resumeHeroSliderAfterFocus);
 					document.addEventListener('visibilitychange', function () {
 						if (document.hidden) {
 							stopHeroSlider();

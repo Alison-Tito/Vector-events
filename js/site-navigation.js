@@ -15,8 +15,7 @@
 	const services = [
 		['Conference Management', 'conference-management.html'],
 		['Meeting Management', 'meeting-management.html'],
-		['Corporate Experiences', 'corporate-experiences.html'],
-		['Team Building', 'team-building.html']
+		['Corporate Experiences', 'corporate-experiences.html']
 	];
 	const isServicePage = services.some(([, href]) => href === currentPage)
 		|| ['conference-energizers.html', 'conference-experiences.html'].includes(currentPage);

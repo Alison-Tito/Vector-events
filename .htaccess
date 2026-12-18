@@ -6,6 +6,10 @@
 	</FilesMatch>
 </IfModule>
 
+<IfModule mod_mime.c>
+	AddType application/xml .xml
+</IfModule>
+
 <IfModule mod_rewrite.c>
 	RewriteEngine On
 	RewriteRule ^services\.html$ about.html#our-services [R=301,L,NE]
